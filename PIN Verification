@@ -1,0 +1,51 @@
+#include <stdio.h>
+
+struct UPI {
+    char storedPin[10];
+    char enteredPin[10];
+    char copiedPin[10];
+};
+
+int compare(char a[], char b[]) {
+    int i = 0;
+    while(a[i] != '\0' && b[i] != '\0') {
+        if(a[i] != b[i]) return 1;
+        i++;
+    }
+    if(a[i] == '\0' && b[i] == '\0') return 0;
+    return 1;
+}
+
+void copy(char s1[], char s2[]) {
+    int i = 0;
+    while(s1[i] != '\0') {
+        s2[i] = s1[i];
+        i++;
+    }
+    s2[i] = '\0';
+}
+
+int main() {
+    struct UPI user;
+
+    char temp[] = "1234";
+    int i = 0;
+    while(temp[i] != '\0') {
+        user.storedPin[i] = temp[i];
+        i++;
+    }
+    user.storedPin[i] = '\0';
+
+    printf("Enter PIN: ");
+    scanf("%s", user.enteredPin);
+
+    if(compare(user.enteredPin, user.storedPin) == 0) {
+        printf("PIN Verified\n");
+        copy(user.enteredPin, user.copiedPin);
+        printf("Copied PIN: %s\n", user.copiedPin);
+    } else {
+        printf("Invalid PIN\n");
+    }
+
+    return 0;
+}
